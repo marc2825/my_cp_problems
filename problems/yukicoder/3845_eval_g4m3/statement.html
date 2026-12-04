@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="https://yukicoder.me/problems/no/3845">
+<title>No.3845 eval(&quot;G4M3&quot;)</title>
+<style>
+body { margin: 0; background: #f6f7f9; color: #222;
+  font-family: system-ui, sans-serif; line-height: 1.8; }
+main { max-width: 960px; margin: 2rem auto; padding: 2rem;
+  background: white; border: 1px solid #ddd; border-radius: 8px; }
+h1 { font-size: 1.6rem; line-height: 1.5; }
+h4 { font-size: 1.25rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
+h5 { font-size: 1.1rem; } h6 { font-size: 1rem; margin: 1rem 0 .5rem; }
+.block { margin: 2rem 0; } .sample { margin: 2rem 0; }
+pre { background: #f4f5f6; border: 1px solid #ddd; border-radius: 4px;
+  padding: 1rem; overflow-x: auto; white-space: pre;
+  font-family: ui-monospace, monospace; line-height: 1.5; }
+code { font-family: ui-monospace, monospace; }
+table { border-collapse: collapse; } th, td { border: 1px solid #ccc; padding: .5rem; }
+img, svg { max-width: 100%; } a { color: #0969da; }
+@media (max-width: 640px) { main { margin: 0; padding: 1rem; border-radius: 0; } }
+</style>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'code', 'annotation', 'annotation-xml']
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<main id="content" data-problem-id="13478">
+<h1>No.3845 eval(&quot;G4M3&quot;)</h1>
+<p><a href="https://yukicoder.me/problems/no/3845">yukicoder の公開ページ</a></p>
+<div class="block">
+<h4 class="shadow">問題文</h4>
+<p>
+<code>0</code> から <code>9</code> の数字からなる長さ $N$ の文字列 $S$ が与えられます。
+        隣り合う数字の間には、$N-1$ 個の隙間があります。
+    </p>
+<p>
+        Alice と Bob は、Alice を先手として交互に、まだ演算子が書かれていない隙間を $1$ つ選び、
+        <code>+</code>, <code>-</code>, <code>*</code> のいずれかを書き込みます。
+    </p>
+<p>
+        すべての隙間に演算子が書き込まれた後、完成した式を<b>通常の算術演算</b>として評価します。
+        すなわち、<code>*</code> は <code>+</code>, <code>-</code> よりも先に計算し、
+        <code>+</code> と <code>-</code> は左から順に計算します。
+    </p>
+<p>
+<b>式の値が奇数なら Alice </b>の勝ち、<b>偶数なら Bob </b>の勝ちです。
+    </p>
+<p>
+        $T$ 個のテストケースが与えられます。
+        各テストケースについて、両者が最適に行動したときの勝者を判定してください。
+    </p>
+</div>
+
+<div class="block">
+<h4 class="shadow">制約</h4>
+<ul>
+<li>$1 \le T \le 10^5$</li>
+<li>$2 \le N$</li>
+<li>$S$ は <code>0</code> から <code>9</code> の数字からなる長さ $N$ の文字列</li>
+<li>すべてのテストケースにおける $N$ の総和は $2 \times 10^5$ 以下</li>
+<li>$T,N$ は整数</li>
+</ul>
+</div>
+
+<div class="block">
+<h4 class="shadow">入力</h4>
+<p>
+        入力は以下の形式で標準入力から与えられます。
+        ここで、$t\ (1 \le t \le T)$ 番目のテストケースを
+        $\mathrm{case}_t$ と表します。
+    </p>
+<pre>$T$
+$\mathrm{case}_1$
+$\mathrm{case}_2$
+$\vdots$
+$\mathrm{case}_T$</pre>
+<p>
+        各テストケースは以下の形式で与えられます。
+    </p>
+<pre>$N$
+$S$</pre>
+</div>
+
+<div class="block">
+<h4 class="shadow">出力</h4>
+<p>
+        $T$ 行出力してください。
+        各テストケースについて、Alice が勝つなら <code>Alice</code> を、
+        Bob が勝つなら <code>Bob</code> を出力してください。
+    </p>
+</div>
+
+<div class="block">
+<h4 class="shadow">サンプル</h4>
+<div class="sample" data-file="01_sample_1.txt">
+<h5 class="underline">サンプル1</h5>
+<div class="paragraph">
+<h6>入力</h6>
+<pre>5
+2
+70
+3
+123
+3
+808
+4
+2468
+8
+20261203</pre>
+<h6>出力</h6>
+<pre>Alice
+Bob
+Bob
+Bob
+Alice</pre>
+<p> 
+$1$ 個目のテストケースでは、Alice は唯一の隙間に <code>+</code> を書き込むことができます。 
+完成する式は <code>7+0</code> であり、その値は $7$ です。 
+これは奇数なので Alice の勝ちです。
+</p>
+<p>
+                $4$ 個目のテストケースにおいて、例えば隙間に左から順に
+                <code>-</code>, <code>*</code>, <code>+</code> が書き込まれた場合、
+                完成する式は <code>2-4*6+8</code> です。
+                <code>*</code> を <code>+</code> や <code>-</code> よりも先に計算するため、この式の値は
+                $2-24+8=-14$ となります。
+                この場合を含めて、どのように演算子を書き込んでも完成した式の値は偶数になるので、
+                両者が最適に行動したとき Bob の勝ちとなります。
+            </p>
+</div>
+</div>
+</div>
+</main>
+</body>
+</html>
